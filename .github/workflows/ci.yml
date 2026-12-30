@@ -999,7 +999,7 @@ jobs:
       # Reaching into another run would need that scope, and this job never
       # does.
       - name: Fetch the binary `gate` proved green
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: trellis-linux-musl
           path: dist

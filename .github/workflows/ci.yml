@@ -76,7 +76,7 @@ jobs:
       # fetch-depth: 0 is load-bearing. The default shallow, single-branch
       # clone has neither origin/trunk nor a merge-base, and the diff below
       # would be meaningless rather than merely wrong.
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -114,7 +114,7 @@ jobs:
     steps:
       # The default shallow checkout is enough: this reads the working tree,
       # not the history.
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Every cited decision slug exists in docs/decisions.md
         run: ./scripts/ci/decision_slugs.sh
@@ -130,7 +130,7 @@ jobs:
     timeout-minutes: 5
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: No capability reaches into another capability's store
         run: ./scripts/ci/capability_front_doors.sh
@@ -168,7 +168,7 @@ jobs:
     timeout-minutes: 15
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       # scripts/acceptance/generate.bb shells out to rustfmt so the generated
       # entrypoints satisfy `cargo fmt --all -- --check` like hand-written
@@ -227,7 +227,7 @@ jobs:
       release-tag: ${{ steps.identity.outputs.release-tag }}
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       # issue #133. `trellis --version` used to print usage; nothing in
       # main.rs read CARGO_PKG_VERSION, and all three crates are still 0.1.0.
@@ -636,7 +636,7 @@ jobs:
     timeout-minutes: 45
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       # features/release_binary.feature is one of the 27, and its step
       # handler runs the musl release build, so this job needs the same musl C
@@ -985,7 +985,7 @@ jobs:
       # fetch-depth: 0 for two reasons the release notes need and a shallow
       # clone cannot give: the previous tag, and the commits between it and
       # HEAD.
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 

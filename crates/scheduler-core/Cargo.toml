@@ -7,7 +7,7 @@ edition.workspace = true
 # pure date/time library (deadline parsing is a triage rule, so it lives here
 # per T-module-boundary) and carries neither, directly or transitively.
 [dependencies]
-jiff = "0.2.35"
+jiff = "1.1.1"
 
 # proptest is a dev-dependency only, and pulls in neither tokio nor sqlx —
 # scheduler_core_purity.feature checks that with `cargo tree`, which includes

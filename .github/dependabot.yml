@@ -1,0 +1,39 @@
+version: 2
+
+# Each ecosystem opens one pull request a week for its minor and patch updates together, and one
+# for its security fixes. A major update matches no group and gets a pull request of its own, since
+# it is the kind that needs reading.
+#
+# The cooldown holds a version update back until a release is a week old, so a compromised or
+# broken release is usually pulled before it reaches a pull request here. Security updates ignore
+# the cooldown.
+updates:
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      cargo-security:
+        applies-to: security-updates
+        patterns: ['*']
+      cargo:
+        update-types: [minor, patch]
+        patterns: ['*']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      actions-security:
+        applies-to: security-updates
+        patterns: ['*']
+      actions:
+        update-types: [minor, patch]
+        patterns: ['*']
